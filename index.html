@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu There - Intern Task Tracker</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      padding:30px;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      box-shadow:0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align:center;
+      color:#1f3c88;
+      margin-bottom:10px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#666;
+      margin-bottom:30px;
+    }
+
+    .task-input{
+      display:flex;
+      gap:10px;
+      margin-bottom:25px;
+      flex-wrap:wrap;
+    }
+
+    .task-input input{
+      flex:1;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:16px;
+    }
+
+    .task-input button{
+      padding:12px 20px;
+      border:none;
+      background:#1f3c88;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    .task-input button:hover{
+      background:#162d66;
+    }
+
+    .task{
+      background:#f9fafc;
+      border:1px solid #ddd;
+      border-radius:10px;
+      padding:20px;
+      margin-bottom:20px;
+    }
+
+    .task-top{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-bottom:15px;
+    }
+
+    .task-top input[type="checkbox"]{
+      width:22px;
+      height:22px;
+      cursor:pointer;
+    }
+
+    .task-title{
+      font-size:18px;
+      font-weight:bold;
+      color:#333;
+    }
+
+    .completed{
+      text-decoration:line-through;
+      color:green;
+    }
+
+    .proof-section{
+      margin-top:10px;
+    }
+
+    .proof-section label{
+      font-weight:bold;
+      color:#444;
+    }
+
+    .proof-section input{
+      margin-top:10px;
+    }
+
+    .preview{
+      margin-top:15px;
+    }
+
+    .preview img{
+      width:180px;
+      border-radius:10px;
+      border:2px solid #ccc;
+    }
+
+    .delete-btn{
+      margin-left:auto;
+      padding:8px 14px;
+      border:none;
+      background:#e74c3c;
+      color:white;
+      border-radius:6px;
+      cursor:pointer;
+    }
+
+    .delete-btn:hover{
+      background:#c0392b;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:25px;
+      color:#777;
+      font-size:14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Menu There - Intern Task Tracker</h1>
+
+    <p class="subtitle">
+      Track assigned tasks, mark completed work, and upload proof images.
+    </p>
+
+    <!-- Add Task Section -->
+
+    <div class="task-input">
+      <input type="text" id="newTask" placeholder="Enter a new task">
+      <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <!-- Task List -->
+
+    <div id="taskList">
+
+      <!-- First Task -->
+
+      <div class="task">
+
+        <div class="task-top">
+
+          <input type="checkbox" onchange="toggleTask(this)">
+
+          <span class="task-title">
+            Create a webpage to track internship tasks for Menu There
+          </span>
+
+          <button class="delete-btn" onclick="removeTask(this)">
+            Remove
+          </button>
+
+        </div>
+
+        <div class="proof-section">
+
+          <label>Upload Proof of Completion:</label><br>
+
+          <input type="file"
+                 accept="image/*"
+                 onchange="previewImage(event)">
+
+          <div class="preview"></div>
+
+        </div>
+
+      </div>
+
+      <!-- Second Task -->
+
+      <div class="task">
+
+        <div class="task-top">
+
+          <input type="checkbox" onchange="toggleTask(this)">
+
+          <span class="task-title">
+            Attend team introduction meeting
+          </span>
+
+          <button class="delete-btn" onclick="removeTask(this)">
+            Remove
+          </button>
+
+        </div>
+
+        <div class="proof-section">
+
+          <label>Upload Proof of Completion:</label><br>
+
+          <input type="file"
+                 accept="image/*"
+                 onchange="previewImage(event)">
+
+          <div class="preview"></div>
+
+        </div>
+
+      </div>
+
+      <!-- Third Task -->
+
+      <div class="task">
+
+        <div class="task-top">
+
+          <input type="checkbox" onchange="toggleTask(this)">
+
+          <span class="task-title">
+            Learn basic workflow of the startup team
+          </span>
+
+          <button class="delete-btn" onclick="removeTask(this)">
+            Remove
+          </button>
+
+        </div>
+
+        <div class="proof-section">
+
+          <label>Upload Proof of Completion:</label><br>
+
+          <input type="file"
+                 accept="image/*"
+                 onchange="previewImage(event)">
+
+          <div class="preview"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Internship Task Management Webpage | Menu There
+    </div>
+
+  </div>
+
+  <script>
+
+    // Mark task completed
+
+    function toggleTask(checkbox){
+
+      const taskTitle = checkbox.nextElementSibling;
+
+      if(checkbox.checked){
+        taskTitle.classList.add("completed");
+      }
+      else{
+        taskTitle.classList.remove("completed");
+      }
+    }
+
+    // Add new task
+
+    function addTask(){
+
+      const taskInput =
+        document.getElementById("newTask");
+
+      const taskText =
+        taskInput.value.trim();
+
+      if(taskText === ""){
+        alert("Please enter a task");
+        return;
+      }
+
+      const taskList =
+        document.getElementById("taskList");
+
+      const taskDiv =
+        document.createElement("div");
+
+      taskDiv.className = "task";
+
+      taskDiv.innerHTML = `
+
+        <div class="task-top">
+
+          <input type="checkbox"
+                 onchange="toggleTask(this)">
+
+          <span class="task-title">
+            ${taskText}
+          </span>
+
+          <button class="delete-btn"
+                  onclick="removeTask(this)">
+            Remove
+          </button>
+
+        </div>
+
+        <div class="proof-section">
+
+          <label>
+            Upload Proof of Completion:
+          </label><br>
+
+          <input type="file"
+                 accept="image/*"
+                 onchange="previewImage(event)">
+
+          <div class="preview"></div>
+
+        </div>
+      `;
+
+      taskList.appendChild(taskDiv);
+
+      taskInput.value = "";
+    }
+
+    // Remove task
+
+    function removeTask(button){
+
+      const task =
+        button.parentElement.parentElement;
+
+      task.remove();
+    }
+
+    // Image Preview
+
+    function previewImage(event){
+
+      const previewContainer =
+        event.target.parentElement
+              .querySelector(".preview");
+
+      previewContainer.innerHTML = "";
+
+      const file = event.target.files[0];
+
+      if(file){
+
+        const img =
+          document.createElement("img");
+
+        img.src =
+          URL.createObjectURL(file);
+
+        previewContainer.appendChild(img);
+      }
+    }
+
+  </script>
+
+</body>
+</html>
